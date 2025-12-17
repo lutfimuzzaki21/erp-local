@@ -1,0 +1,796 @@
+/* File: assets/css/dashboard-advanced.css */
+
+/* ======================
+   DASHBOARD VARIABLES
+   ====================== */
+:root {
+    --dashboard-primary: #667eea;
+    --dashboard-secondary: #764ba2;
+    --dashboard-success: #28a745;
+    --dashboard-info: #17a2b8;
+    --dashboard-warning: #ffc107;
+    --dashboard-danger: #dc3545;
+    --dashboard-glass: rgba(255, 255, 255, 0.8);
+    --dashboard-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+    --dashboard-border-radius: 15px;
+    --dashboard-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ======================
+   GENERAL STYLES
+   ====================== */
+.dashboard-container {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px 0;
+}
+
+.glass {
+    background: var(--dashboard-glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--dashboard-shadow);
+    transition: var(--dashboard-transition);
+}
+
+.glass:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(31, 38, 135, 0.45);
+}
+
+/* ======================
+   SUMMARY CARDS
+   ====================== */
+.summary-card {
+    border: none;
+    border-radius: var(--dashboard-border-radius);
+    color: white;
+    box-shadow: var(--dashboard-shadow);
+    transition: var(--dashboard-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.summary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.summary-card:hover::before {
+    opacity: 1;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.summary-card.primary {
+    background: linear-gradient(135deg, var(--dashboard-primary) 0%, var(--dashboard-secondary) 100%);
+}
+
+.summary-card.success {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.summary-card.warning {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.summary-card.info {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #333;
+}
+
+.summary-card.danger {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+    color: #333;
+}
+
+/* Card animation on load */
+@keyframes cardSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-animate {
+    animation: cardSlideUp 0.6s ease-out;
+}
+
+.card-animate:nth-child(1) { animation-delay: 0.1s; }
+.card-animate:nth-child(2) { animation-delay: 0.2s; }
+.card-animate:nth-child(3) { animation-delay: 0.3s; }
+.card-animate:nth-child(4) { animation-delay: 0.4s; }
+
+/* ======================
+   CHART CONTAINERS
+   ====================== */
+.chart-container {
+    position: relative;
+    height: 400px;
+    padding: 20px;
+}
+
+.chart-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #6c757d;
+}
+
+.chart-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--dashboard-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ======================
+   ACTIVITY ITEMS
+   ====================== */
+.activity-item {
+    padding: 15px;
+    border-left: 4px solid var(--dashboard-primary);
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    transition: var(--dashboard-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.activity-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: inherit;
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.activity-item:hover::before {
+    transform: scaleY(1);
+}
+
+.activity-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.activity-item.add {
+    border-left-color: var(--dashboard-success);
+}
+
+.activity-item.update {
+    border-left-color: var(--dashboard-warning);
+}
+
+.activity-item.delete {
+    border-left-color: var(--dashboard-danger);
+}
+
+/* Activity icons */
+.activity-item .activity-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 14px;
+}
+
+.activity-item.add .activity-icon {
+    background: rgba(40, 167, 69, 0.2);
+    color: var(--dashboard-success);
+}
+
+.activity-item.update .activity-icon {
+    background: rgba(255, 193, 7, 0.2);
+    color: var(--dashboard-warning);
+}
+
+.activity-item.delete .activity-icon {
+    background: rgba(220, 53, 69, 0.2);
+    color: var(--dashboard-danger);
+}
+
+/* ======================
+   STOCK ITEMS
+   ====================== */
+.low-stock-item {
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(220, 53, 69, 0.05) 100%);
+    border: 1px solid rgba(220, 53, 69, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    transition: var(--dashboard-transition);
+    position: relative;
+}
+
+.low-stock-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--dashboard-danger);
+    border-radius: 4px 0 0 4px;
+}
+
+.low-stock-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+}
+
+.top-product-item {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+    transition: var(--dashboard-transition);
+    position: relative;
+}
+
+.top-product-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--dashboard-success);
+    border-radius: 4px 0 0 4px;
+}
+
+.top-product-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+}
+
+/* ======================
+   BRANCH SELECTOR
+   ====================== */
+.branch-selector {
+    background: linear-gradient(135deg, var(--dashboard-primary) 0%, var(--dashboard-secondary) 100%);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 20px;
+    color: white;
+    font-weight: 500;
+    transition: var(--dashboard-transition);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.branch-selector:hover, .branch-selector:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    color: white;
+}
+
+.branch-selector option {
+    background: white;
+    color: #333;
+    padding: 10px;
+}
+
+/* ======================
+   QUICK STATS
+   ====================== */
+.quick-stat-card {
+    background: var(--dashboard-glass);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: var(--dashboard-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.quick-stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.quick-stat-card:hover::before {
+    opacity: 1;
+}
+
+.quick-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ======================
+   PULSE ANIMATIONS
+   ====================== */
+.pulse-success {
+    animation: pulse-success 2s infinite;
+}
+
+.pulse-warning {
+    animation: pulse-warning 2s infinite;
+}
+
+.pulse-danger {
+    animation: pulse-danger 2s infinite;
+}
+
+@keyframes pulse-success {
+    0% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(40, 167, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(40, 167, 69, 0); }
+}
+
+@keyframes pulse-warning {
+    0% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+}
+
+@keyframes pulse-danger {
+    0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+/* ======================
+   RESPONSIVE DESIGN
+   ====================== */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 10px 0;
+    }
+    
+    .summary-card {
+        margin-bottom: 20px;
+    }
+    
+    .chart-container {
+        height: 300px;
+        padding: 10px;
+    }
+    
+    .activity-item, .low-stock-item, .top-product-item {
+        padding: 12px;
+        margin-bottom: 8px;
+    }
+    
+    .branch-selector {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    /* Stack cards vertically on mobile */
+    .row .col-lg-3,
+    .row .col-lg-4,
+    .row .col-lg-8 {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .summary-card .card-body {
+        padding: 1rem;
+    }
+    
+    .summary-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .chart-container {
+        height: 250px;
+        padding: 5px;
+    }
+    
+    .dashboard-header {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .dashboard-header h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* ======================
+   LOADING STATES
+   ====================== */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s infinite;
+    border-radius: 4px;
+}
+
+@keyframes loading-shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.card-loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.card-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: card-loading-shine 1.5s infinite;
+}
+
+@keyframes card-loading-shine {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* ======================
+   NOTIFICATION STYLES
+   ====================== */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+}
+
+.notification {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    margin-bottom: 15px;
+    padding: 16px;
+    border-left: 4px solid var(--dashboard-primary);
+    animation: notification-slide-in 0.3s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.notification.success {
+    border-left-color: var(--dashboard-success);
+}
+
+.notification.warning {
+    border-left-color: var(--dashboard-warning);
+}
+
+.notification.danger {
+    border-left-color: var(--dashboard-danger);
+}
+
+@keyframes notification-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notification-fade-out {
+    animation: notification-fade-out 0.3s ease-out forwards;
+}
+
+@keyframes notification-fade-out {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* ======================
+   EXPORT BUTTONS
+   ====================== */
+.export-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.export-btn {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: #6c757d;
+    font-size: 12px;
+    text-decoration: none;
+    transition: var(--dashboard-transition);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.export-btn:hover {
+    background: white;
+    color: var(--dashboard-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+}
+
+.export-btn i {
+    font-size: 14px;
+}
+
+/* ======================
+   TREND INDICATORS
+   ====================== */
+.trend-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+.trend-up {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--dashboard-success);
+}
+
+.trend-down {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--dashboard-danger);
+}
+
+.trend-neutral {
+    background: rgba(108, 117, 125, 0.1);
+    color: #6c757d;
+}
+
+/* ======================
+   SCROLLBAR CUSTOMIZATION
+   ====================== */
+.custom-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(102, 126, 234, 0.3) transparent;
+}
+
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: rgba(102, 126, 234, 0.3);
+    border-radius: 3px;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(102, 126, 234, 0.5);
+}
+
+/* ======================
+   DASHBOARD METRICS
+   ====================== */
+.metric-card {
+    background: var(--dashboard-glass);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: var(--dashboard-transition);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--dashboard-primary), var(--dashboard-secondary));
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, var(--dashboard-primary), var(--dashboard-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+/* ======================
+   ACTIVITY TIMELINE
+   ====================== */
+.activity-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.activity-timeline::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--dashboard-primary), var(--dashboard-secondary));
+}
+
+.timeline-item {
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -23px;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--dashboard-primary);
+}
+
+.timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.timeline-item.add::before {
+    border-color: var(--dashboard-success);
+}
+
+.timeline-item.update::before {
+    border-color: var(--dashboard-warning);
+}
+
+.timeline-item.delete::before {
+    border-color: var(--dashboard-danger);
+}
+
+/* ======================
+   STATUS BADGES
+   ====================== */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.verified {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--dashboard-success);
+}
+
+.status-badge.pending {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--dashboard-warning);
+}
+
+.status-badge.rejected {
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--dashboard-danger);
+}
+
+.status-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ======================
+   DARK MODE SUPPORT
+   ====================== */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --dashboard-glass: rgba(45, 55, 72, 0.8);
+        --dashboard-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    
+    .glass {
+        background: var(--dashboard-glass);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .activity-item, .low-stock-item, .top-product-item {
+        background: rgba(45, 55, 72, 0.3);
+    }
+    
+    .metric-card {
+        background: var(--dashboard-glass);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* ======================
+   PRINT STYLES
+   ====================== */
+@media print {
+    .dashboard-container {
+        background: white !important;
+    }
+    
+    .glass, .summary-card, .metric-card {
+        background: white !important;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+    
+    .branch-selector, .export-group, .notification-container {
+        display: none !important;
+    }
+    
+    .chart-container {
+        height: auto !important;
+    }
+    
+    .activity-item, .low-stock-item, .top-product-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}

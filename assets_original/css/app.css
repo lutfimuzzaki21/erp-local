@@ -1,0 +1,29 @@
+:root{
+  --glass-bg: rgba(255,255,255,.7);
+  --glass-br: 16px;
+}
+.bg-gradient{
+  background: linear-gradient(135deg,#0f0f10 0%, #1b1c1f 40%, #2a2d33 100%);
+}
+.navbar-brand{ letter-spacing:.3px }
+.glass{
+  backdrop-filter: blur(8px);
+  background: var(--glass-bg);
+  border-radius: var(--glass-br);
+  border: 1px solid rgba(255,255,255,.25);
+}
+.card{ border-radius: 1.25rem }
+.btn{ border-radius: .9rem }
+.table code{ background: rgba(0,0,0,.05); padding:.1rem .35rem; border-radius:.35rem }
+
+/* perbesar dropdown datalist */
+input[list]::-webkit-calendar-picker-indicator {
+  display: none !important;
+}
+
+datalist option {
+  padding: 8px;
+  font-size: 14px;
+}
+
+

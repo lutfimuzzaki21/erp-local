@@ -1,0 +1,50 @@
+version: '3.8'
+
+networks:
+  erp_net:
+
+volumes:
+  db_data_new:
+
+services:
+
+  php:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: php-fpm
+    container_name: ci4-php-new
+    volumes:
+      - .:/var/www/html
+    networks:
+      - erp_net
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: nginx
+    container_name: ci4-nginx-new
+    depends_on:
+      - php
+    ports:
+      - "8666:80"
+    networks:
+      - erp_net
+
+  mysql:
+    image: mysql:8.4
+    container_name: erp_casandra_mysql_new
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: "Ded*afasfsa12131"
+      MYSQL_DATABASE: "casandaraonline"
+      MYSQL_USER: "casandra"
+      MYSQL_PASSWORD: "sdad*aAsadsa"
+    ports:
+      - "3388:3306"
+    volumes:
+      - db_data_new:/var/lib/mysql
+    networks:
+      - erp_net
+
